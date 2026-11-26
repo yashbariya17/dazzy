@@ -90,6 +90,7 @@ const Home = () => {
   const [] = useEmblaCarousel({ loop: true });
   const navigate = useNavigate();
   const [aboutModal, setAboutModal] = useState(false);
+  const [loadedCount, setLoadedCount] = useState(0);
   const [emblaSlideRef, emblaSlideApi] = useEmblaCarousel({
     loop: true,
     align: "start",
@@ -108,8 +109,17 @@ const Home = () => {
     navigate(`/products?p=${encodeURIComponent(productName)}`);
   };
 
+  const handleImageLoad = () => {
+    setLoadedCount((prev) => prev + 1);
+  };
+
   return (
     <>
+      {loadedCount < 5 && (
+        <div className="fixed top-0 inset-0 flex items-center justify-center bg-white z-10 ">
+          <img src="loader.gif" alt="" className=" !max-h-[75vh] object-contain"/>
+        </div>
+      )}
       <div className="w-full overflow-x-hidden">
         <AnimatePresence mode="wait">
           {aboutModal && (
@@ -214,8 +224,7 @@ const Home = () => {
                     transition={{ delay: 0.4, duration: 0.4 }}
                     src={i.url}
                     alt={i.name}
-                    loading="lazy"
-                    decoding="async"
+                    onLoad={handleImageLoad}
                     className={`h-[100px] absolute top-0 -translate-y-[80%] ${i.className}`}
                   />
                   <p className="text-center uppercase text-gray-600 w-[60%]">
@@ -250,11 +259,10 @@ const Home = () => {
                       <img
                         src={`/images/logos/${index + 1}.webp`}
                         alt={`Slide ${index + 1}`}
-                        loading="lazy"
-                        decoding="async"
                         onClick={() =>
                           navigate("byBrands", { state: ByBrands[index] })
                         }
+                        onLoad={handleImageLoad}
                         className="w-28 object-contain aspect-auto transition duration-300 transform hover:scale-110"
                       />
                     </div>
@@ -309,8 +317,6 @@ const Home = () => {
               <motion.img
                 layoutId="aboutImage"
                 src="/images/25ywarsdashboard.webp"
-                loading="lazy"
-                decoding="async"
                 className="w-[90%] sm:w-[70%] md:w-[90%] xl:w-[600px] xl:-translate-x-[30%] !max-w-max md:my-auto  mx-auto lg:mr-auto lg:ml-0 my-8 "
               />
               <div className="bg-[#f4f1ea] pt-8 md:ml-auto flex ">
@@ -326,7 +332,7 @@ const Home = () => {
                     producing high-quality sugar candies and moulded chocolate
                     specialties. With decades of experience, Dazzy is now one of
                     the largest and most trusted confectionery
-                    manufacturers in the world.
+                    manufacturers in the world.
                   </p>
                   {/* <MouseComponent className="my-4 sm:mb-10 lg:mb-0 rounded-lg "> */}
                   <motion.button
@@ -377,15 +383,11 @@ const Home = () => {
                       <img
                         src="/images/brown.webp"
                         alt="brown background"
-                        loading="lazy"
-                        decoding="async"
                         className="absolute bottom-20  left-5 md:left-3 w-[80%] md:w-[90%] md:h-auto z-10 pointer-events-none select-none"
                       />
                       <img
                         src={`/images/BestSeller/${index + 1}.webp`}
                         alt={`Slide ${index + 1}`}
-                        loading="lazy"
-                        decoding="async"
                         className="absolute z-20 top-[15%] sm:top-[0%] mt-5 w-28 h-[150px] md:h-[200px]  sm:w-[155px]  object-contain animate-upDown"
                       />
 
@@ -479,19 +481,18 @@ const Home = () => {
           </section>
           <section className="relative bg-[#111] text-white flex items-center justify-center min-h-[600px] px-6 isolate">
             <video
-              src="/SUPER DELICIOUS TASTES CHOCOLATEY (1080 x 610 px) (1).mp4"
+              src="/SUPER DELICIOUS TASTES CHOCOLATEY (1080 x 610 px) (1).mp4 "
               loop
               muted
               autoPlay
               playsInline
-              preload="none"
               className="absolute h-full w-full z-[-1] object-cover"
             ></video>
             <div className="text-center max-w-xl px-4">
               <div className="flex justify-center items-center gap-2 mb-4 text-orange-500 text-sm font-semibold">
-                <img src="/images/feedback.webp" className="w-6 h-6 invert" loading="lazy" decoding="async" alt="Feedback icon" />
+                <img src="/images/feedback.webp" className="w-6 h-6 invert" />
                 <h2>TESTIMONIALS</h2>
-                <img src="/images/feedback.webp" className="w-6 h-6 invert" loading="lazy" decoding="async" alt="Feedback icon" />
+                <img src="/images/feedback.webp" className="w-6 h-6 invert" />
               </div>
               <h3 className="text-3xl font-bold mb-6">What Our Clients Say</h3>
               <Slider />
@@ -674,9 +675,7 @@ const Slide = forwardRef(function Slide(
       <div className="flex items-center mb-4">
         <img
           src="images/user-icon.jpg"
-          alt={name}
-          loading="lazy"
-          decoding="async"
+          alt="Albert Flores"
           className="w-12 h-12 rounded-full mr-4 object-cover"
         />
         <div>
