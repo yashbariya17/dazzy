@@ -9,10 +9,10 @@ import "swiper/css/pagination";
 import { Navigation, Pagination } from "swiper/modules";
 
 const media = [
-  "/videos/D.BON POSTER.jpg.jpeg",
-  "/videos/D’LOVE POSTER.jpg.jpeg",
-  "/videos/D'BITES POSTER.jpg.jpeg",
-  "/videos/KUNAFA POSTER.jpg.jpeg",
+  "/videos/D.BON POSTER.webp",
+  "/videos/D’LOVE POSTER.webp",
+  "/videos/D'BITES POSTER.webp",
+  "/videos/KUNAFA POSTER.webp",
 ];
 
 const isVideo = (src: string) => {
